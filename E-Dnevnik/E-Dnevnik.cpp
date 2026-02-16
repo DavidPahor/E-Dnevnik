@@ -3,13 +3,13 @@ using namespace std;
 
 struct predmet 
 {
-	string ime;
+	string ime = "";
 	int oc[20] = { 0 };
 };
 
 struct ucenik {
-	string ime;
-	string prezime;
+	string ime = "";
+	string prezime = "";
 	predmet pr[10];
 };
 
@@ -22,6 +22,7 @@ struct razred {
 struct skola 
 {
 	razred raz[10];
+	string ime;
 };
 
 int mjestopred(predmet *pred)
@@ -133,31 +134,82 @@ void dod_oc(razred* raz)
 	raz[razr].uc[id_u].pr[id_pr].oc[i] = br;
 }
 
+float prosjek(int* oc)
+{
+	int i = 0;
+	float zb = 0;
+	while (*(oc + i) != 0)
+	{
+		zb += *(oc + i);
+		i++;
+	}
+	return zb / i;
+}
+
 void pros(razred* raz)
 {
 	int id_u, razr, id_pr;
-	float pros;
 
 	cout << "Id razreda:";
 	cin >> razr;
 	cout << "Id ucenika:";
 	cin >> id_u;
-	cout << "Ime predmeta:";
+	cout << "Id predmeta:";
 	cin >> id_pr;
 
-	int i = mjestoc(&raz[razr].uc[id_u].pr[id_pr].oc[0]);
-
-	for (int j = 0; j < i; j++) 
-	{
-		&raz[razr].uc[id_u].pr[id_pr].oc[j]
-	}
-	cout
+	cout << prosjek(&raz[razr].uc[id_u].pr[id_pr].oc[0]) << endl;
 }
+
+int broj(ucenik* uc)
+{
+	int i = 0;
+	while (uc[i].ime != "") 
+	{
+		i++;
+	}
+	return i;
+}
+
+int brojppr(predmet* pr)
+{
+	int i = 0;
+	while (pr[i].ime != "")
+	{
+		i++;
+	}
+	return i;
+}
+
+void prossvi(razred* raz)
+{
+	int razr, i = 0, zb;
+	float pros;
+
+	cout << "Id razreda:";
+	cin >> razr;
+
+	int br = broj(&raz[razr].uc[0]);
+
+
+
+	for(int i = 0; i!=br;i++)
+	{
+		zb = 0; 
+		int brp = brojppr(&raz[razr].uc[i].pr[0]);
+			for(int j = 0; j < brp; j++)
+				zb +=prosjek(&raz[razr].uc[i].pr[j].oc[0]);
+			pros = float(zb) / brp;
+			cout << "Id ucenika: " <<i<<"Prosjek "<<pros << endl;
+	}
+}
+
 
 int main()
 {
 	skola sk[1];
+	sk[0].ime = "Tehnicka skola cakovec";
 	int a;
+
 	while (1) {
 
 		cout << "1. dodjelji predmet uceniku." << endl;
@@ -166,6 +218,7 @@ int main()
 		cout << "4. dodavaj ocjenu uceniku iz nekog predmeta." << endl;
 		cout << "5. izracunaj prosjecne ocjene za neki predmet." << endl;
 		cout << "6. izracunaj prosjek ocjena na kraju godine za svakog ucenika." << endl;
+		cout << "7. " << endl;
 		cin >> a;
 
 
@@ -188,6 +241,10 @@ int main()
 		else if (a == 5)
 		{
 			pros(&sk[0].raz[0]);
+		}
+		else if (a == 6)
+		{
+			prossvi(&sk[0].raz[0]);
 		}
 
 	}
